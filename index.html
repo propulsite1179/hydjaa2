@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pour Lucile — Joyeux Noël ❤</title>
+  <meta name="description" content="Une rose faite de mots, un cœur fait de code. Un cadeau de Noël pour Lucile, codé avec amour par Hydjaa." />
+  <meta property="og:title" content="Pour Lucile — Joyeux Noël ❤" />
+  <meta property="og:description" content="Un site-cadeau immersif : particules, rose multilingue et lettre scellée. Joyeux Noël, Lucile." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ══════════ PRELOADER : l'enveloppe scellée ══════════ -->
+  <div id="preloader" class="preloader" aria-hidden="false">
+    <div class="preloader-inner">
+      <div class="mini-envelope" id="mini-envelope">
+        <div class="mini-flap"></div>
+        <div class="mini-body">
+          <div class="wax-seal" title="Scellé pour Lucile">
+            <span>L</span>
+          </div>
+        </div>
+      </div>
+      <p class="preloader-whisper">Une lettre pour <em>Lucile</em>…</p>
+      <button type="button" class="open-btn" id="open-btn">
+        <span class="open-btn-heart">♥</span> Ouvrir la lettre
+      </button>
+      <p class="preloader-hint">son de Noël &amp; pétales garantis</p>
+    </div>
+  </div>
+
+  <!-- Fonds fixes -->
+  <canvas id="stars-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="petals-canvas" class="bg-canvas" aria-hidden="true"></canvas>
+
+  <main id="site" class="site is-hidden">
+
+    <!-- ══════════ HÉROS : le cœur en particules ══════════ -->
+    <section class="hero" id="hero">
+      <canvas id="heart-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <p class="eyebrow reveal">Un cadeau codé avec amour · Noël 2026</p>
+        <h1 class="hero-title reveal">
+          <span class="line-small">Joyeux Noël,</span>
+          <span class="name">Lucile</span>
+        </h1>
+        <p class="hero-sub reveal">
+          J'ai réuni les plus belles créations que j'ai vues —<br class="br-desk" />
+          fleurs de particules, cœurs de lumière, mots en mille langues —<br class="br-desk" />
+          pour n'en faire qu'une seule chose&nbsp;: <em>celle-ci, pour toi.</em>
+        </p>
+        <div class="hero-stats reveal" aria-hidden="true">
+          <span><b id="stat-fps">60</b> fps</span>
+          <span class="dot">·</span>
+          <span><b id="stat-hearts">1</b> cœur</span>
+          <span class="dot">·</span>
+          <span><b>117</b> langues</span>
+          <span class="dot">·</span>
+          <span>∞ raisons</span>
+        </div>
+      </div>
+      <a href="#rose" class="scroll-cue" aria-label="Défiler vers la suite">
+        <span class="mouse"><span class="wheel"></span></span>
+        <span class="scroll-label">défiler</span>
+      </a>
+    </section>
+
+    <!-- ══════════ LA ROSE FAITE DE MOTS ══════════ -->
+    <section class="section rose-section" id="rose">
+      <div class="section-head reveal">
+        <p class="eyebrow">chapitre i</p>
+        <h2>Une rose faite<br /><span class="accent">de mots</span></h2>
+      </div>
+      <div class="rose-stage reveal">
+        <canvas id="rose-canvas" aria-hidden="true"></canvas>
+        <div class="rose-caption">
+          <p>
+            Comme ces roses construites pixel par pixel, lettre par lettre&nbsp;—
+            celle-ci est faite de <b>«&nbsp;je t'aime&nbsp;»</b> répétés en des dizaines de langues,
+            qui tournent autour d'elle comme des étoiles.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 117 LANGUES ══════════ -->
+    <section class="section langues-section" id="langues">
+      <div class="section-head reveal">
+        <p class="eyebrow">chapitre ii</p>
+        <h2>Mille façons<br /><span class="accent">de te le dire</span></h2>
+        <p class="section-lede">
+          Dans les vidéos que j'ai analysées, le même message revient partout&nbsp;:
+          <i>«&nbsp;I love you&nbsp;» écrit des milliers de fois, en 117 langues.</i>
+          Voici les nôtres.
+        </p>
+      </div>
+      <div class="lang-marquee reveal" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+      <ul class="lang-grid reveal" id="lang-grid"></ul>
+      <p class="lang-count reveal"><span id="lang-counter">0</span> langues · <span id="word-counter">0</span> mots · 1 seul même sentiment</p>
+    </section>
+
+    <!-- ══════════ POURQUOI TOI ══════════ -->
+    <section class="section reasons-section" id="raisons">
+      <div class="section-head reveal">
+        <p class="eyebrow">chapitre iii</p>
+        <h2>Pourquoi <span class="accent">toi</span></h2>
+        <p class="section-lede">Les cœurs font joli — mais les raisons, c'est ce qui reste.</p>
+      </div>
+      <div class="reasons-grid">
+        <article class="reason-card reveal"><span class="reason-num">01</span><h3>Ton sourire</h3><p>Celui qui déclenche tout le reste, même à 3&nbsp;h du matin devant un écran.</p></article>
+        <article class="reason-card reveal"><span class="reason-num">02</span><h3>Ton rire</h3><p>Le son que je mettrais dans une boucle infinie si le monde me le demandait.</p></article>
+        <article class="reason-card reveal"><span class="reason-num">03</span><h3>Ta voix</h3><p>Un message vocal de toi vaut mieux que n'importe quelle playlist.</p></article>
+        <article class="reason-card reveal"><span class="reason-num">04</span><h3>Quand tu ne fais pas exprès</h3><p>Tes moments mignons malgré toi — les meilleurs, toujours.</p></article>
+        <article class="reason-card reveal"><span class="reason-num">05</span><h3>Comment tu rends tout rose</h3><p>Les jours gris n'existent pas quand tu es là. Vraiment pas.</p></article>
+        <article class="reason-card reveal"><span class="reason-num">06</span><h3>Toi, tout simplement</h3><p>La raison qui contient toutes les autres. Et encore une fois, et encore.</p></article>
+      </div>
+    </section>
+
+    <!-- ══════════ LE CŒUR DU CODE (ASCII) ══════════ -->
+    <section class="section code-section" id="code">
+      <div class="section-head reveal">
+        <p class="eyebrow">chapitre iv</p>
+        <h2>Un cœur<br /><span class="accent">fait de code</span></h2>
+        <p class="section-lede">
+          Parce que le plus beau des «&nbsp;art made with code&nbsp;»,
+          c'est celui que l'on écrit pour quelqu'un.
+        </p>
+      </div>
+      <div class="terminal reveal" role="img" aria-label="Cœur ASCII formé de mots d'amour">
+        <div class="terminal-bar">
+          <span class="t-dot red"></span><span class="t-dot yellow"></span><span class="t-dot green"></span>
+          <span class="t-title">~/hydjaa — love.py</span>
+          <span class="t-status"><span class="pulse"></span> running</span>
+        </div>
+        <pre class="terminal-body" id="ascii-heart"></pre>
+        <div class="terminal-stats">
+          <span>hearts: <b id="t-hearts">2 041</b></span>
+          <span>letters: <b id="t-letters">4 836</b></span>
+          <span>langues: <b>117</b></span>
+          <span>pour: <b>Lucile</b></span>
+          <span class="t-fps">60 fps</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ LA LETTRE ══════════ -->
+    <section class="section letter-section" id="lettre">
+      <div class="section-head reveal">
+        <p class="eyebrow">chapitre final</p>
+        <h2>La <span class="accent">lettre</span></h2>
+      </div>
+
+      <div class="letter-stage reveal">
+        <!-- Enveloppe fermée -->
+        <button type="button" class="envelope" id="envelope" aria-label="Ouvrir l'enveloppe">
+          <div class="env-back"></div>
+          <div class="env-flap" id="env-flap"></div>
+          <div class="env-front">
+            <div class="env-seal"><span>♥</span></div>
+            <span class="env-to">Pour Lucile</span>
+          </div>
+          <span class="env-hint">clique pour ouvrir</span>
+        </button>
+
+        <!-- Lettre dépliée -->
+        <article class="letter" id="letter" aria-hidden="true">
+          <div class="letter-paper">
+            <p class="letter-date">Noël · 2026</p>
+            <h3>Ma chère Lucile,</h3>
+            <p>
+              Joyeux Noël.&nbsp;Tu ouvres peut-être ce lien sans trop savoir ce qui t'attend —
+              alors sache qu'il a été pensé pour toi, depuis la première particule jusqu'au dernier mot.
+            </p>
+            <p>
+              J'ai vu des tas de créations incroyables&nbsp;: des roses faites de milliers de
+              «&nbsp;je t'aime&nbsp;», des cœurs qui pulsent en 60&nbsp;fps, des lettres qui s'ouvrent
+              pour laisser éclore une fleur. J'ai tout pris, j'ai mélangé, j'ai codé —
+              et il n'en est ressorti qu'une chose&nbsp;: <b>ceci, pour toi.</b>
+            </p>
+            <p>
+              Tu es ma plus belle ligne de code, mon bug préféré devenu fonctionnalité,
+              et la seule compilation qui n'a jamais d'erreur.
+            </p>
+            <p class="letter-ps">
+              P.S. — Le cœur du haut bat encore. Clique dessus si tu veux le voir vibrer.
+            </p>
+            <p class="letter-sign">
+              Avec tout mon amour,<br />
+              <span class="signature">Hydjaa</span>
+            </p>
+            <div class="letter-heart" id="letter-heart" title="Un battement pour toi">♥</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ FIN ══════════ -->
+    <footer class="footer">
+      <div class="footer-heart" aria-hidden="true">♥</div>
+      <p class="footer-title">Joyeux Noël, Lucile</p>
+      <p class="footer-sub">Fait avec du code, des pétales et beaucoup d'amour — Hydjaa, décembre 2026.</p>
+      <p class="footer-meta">117 langues · ∞ raisons · 1 seule et même personne</p>
+    </footer>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

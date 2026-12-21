@@ -1,0 +1,13 @@
+# Large media from analysis — not part of the site
+google_drive/
+frames/
+*.mp4
+*.mov
+*.avi
+*.webm
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
